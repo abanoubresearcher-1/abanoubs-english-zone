@@ -1,0 +1,14 @@
+{
+  "background_color": "#d8d81b",
+  "description": "The academic, literary, and creative world of Abanoub Wagdy.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Abanoub Wagdy's Zone",
+  "orientation": "any",
+  "scope": "//abanoubs-english-zone/",
+  "short_name": "Abanoub's Zone",
+  "start_url": "//abanoubs-english-zone/",
+  "theme_color": "#c91919",
+  "id": "abanoub-wagdy-zone",
+  "lang": "en"
+}
