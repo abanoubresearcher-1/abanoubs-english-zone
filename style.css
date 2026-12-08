@@ -1,0 +1,523 @@
+
+/* =========================================
+   ABANOUB WAGDY'S ZONE
+   PERSONAL BRAND WEBSITE
+========================================= */
+
+/* 1. GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f8fc;
+    color: #17243a;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* 2. NAVIGATION */
+
+.navbar {
+    min-height: 85px;
+    padding: 18px 7%;
+    background: #101d35;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #ff9d42;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.navbar nav a {
+    color: #e4e9f2;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.navbar nav a:hover {
+    color: #ff9d42;
+}
+
+
+/* 3. HERO SECTION */
+
+.personal-hero {
+    min-height: 610px;
+    padding: 75px 9%;
+    background: linear-gradient(120deg, #101d35, #1d365b);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: #ff9d42;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #ff9d42;
+}
+
+.hero h2 {
+    font-size: 20px;
+    font-weight: 500;
+    color: #dce4f0;
+    margin-bottom: 22px;
+}
+
+.hero-description {
+    max-width: 560px;
+    color: #cbd5e4;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* 4. PROFILE IMAGE */
+
+.profile-image-container {
+    flex: 0 0 340px;
+    width: 340px;
+    height: 430px;
+    overflow: hidden;
+    border: 5px solid white;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px #00000045;
+    background: white;
+}
+
+.profile-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+}
+
+
+/* 5. BUTTONS */
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.primary-button {
+    background: #ff9d42;
+    color: #17243a;
+}
+
+.primary-button:hover {
+    background: #ffb36c;
+    transform: translateY(-3px);
+}
+
+.secondary-button {
+    border: 1px solid #ffffff90;
+    color: white;
+}
+
+.secondary-button:hover {
+    background: white;
+    color: #17243a;
+}
+
+
+/* 6. GENERAL SECTIONS */
+
+.levels-section,
+.about-section {
+    padding: 85px 8%;
+}
+
+.levels-section {
+    background: #f7f8fc;
+}
+
+.about-section {
+    background: white;
+}
+
+.section-heading {
+    max-width: 760px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    color: #14233d;
+    font-size: 35px;
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+.section-heading p {
+    color: #68758a;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+
+/* 7. ABOUT ME SECTION */
+
+#about {
+    padding: 95px 8%;
+    background: #ffffff;
+}
+
+.about-container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.about-intro {
+    max-width: 1050px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.about-intro .eyebrow {
+    color: #e98227;
+}
+
+.about-intro h2 {
+    color: #14233d;
+    font-size: 42px;
+    margin-bottom: 25px;
+}
+
+.about-intro p:not(.eyebrow) {
+    color: #58667c;
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 0 auto 17px;
+    max-width: 1000px;
+}
+
+
+/* 8. ABOUT HIGHLIGHT CARDS */
+
+.about-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.about-card {
+    position: relative;
+    min-height: 290px;
+    padding: 32px 28px;
+    background: #f7f8fc;
+    border: 1px solid #e7ebf2;
+    border-radius: 13px;
+    border-top: 4px solid #ff9d42;
+
+    box-shadow: 0 8px 25px #14233d08;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px #14233d14;
+}
+
+.about-card-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    background: #fff0df;
+    color: #df812d;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.about-card h3 {
+    color: #172b4d;
+    font-size: 20px;
+    margin-bottom: 17px;
+}
+
+.about-card p {
+    color: #657187;
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 13px;
+}
+
+
+/* 9. CONTENT GRIDS */
+
+.levels-container {
+    max-width: 1150px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.level-card {
+    padding: 30px;
+    background: white;
+    border: 1px solid #e8ebf1;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px #14233d08;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.level-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px #14233d18;
+}
+
+.level-card h3 {
+    color: #172b4d;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.level-card p {
+    color: #68758a;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.level-card a {
+    color: #e98227;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* 10. SPECIAL SECTIONS */
+
+#gallery {
+    background: #fff8f0;
+}
+
+#projects {
+    background: white;
+}
+
+#books {
+    background: #fff8f0;
+}
+
+
+/* 11. FOOTER */
+
+.footer {
+    padding: 32px 7%;
+    background: #101d35;
+    color: #cbd3e0;
+    text-align: center;
+    font-size: 13px;
+}
+
+.footer p + p {
+    margin-top: 7px;
+    color: #ff9d42;
+}
+
+
+/* 12. TABLET RESPONSIVENESS */
+
+@media (max-width: 1050px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 22px 5%;
+    }
+
+    .navbar nav {
+        justify-content: center;
+    }
+
+    .personal-hero {
+        gap: 35px;
+        padding: 65px 6%;
+    }
+
+    .profile-image-container {
+        flex-basis: 290px;
+        width: 290px;
+        height: 380px;
+    }
+
+    .levels-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* 13. MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        gap: 18px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .navbar nav {
+        gap: 10px 17px;
+        justify-content: center;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .personal-hero {
+        padding: 55px 7%;
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .profile-image-container {
+        flex: none;
+        width: min(100%, 300px);
+        height: 360px;
+    }
+
+    .levels-section,
+    .about-section {
+        padding: 65px 7%;
+    }
+
+    #about {
+        padding: 65px 7%;
+    }
+
+    .about-intro {
+        margin-bottom: 38px;
+    }
+
+    .about-intro h2 {
+        font-size: 32px;
+    }
+
+    .about-intro p:not(.eyebrow) {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .about-highlights {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .about-card {
+        min-height: auto;
+        padding: 27px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .levels-container {
+        grid-template-columns: 1fr;
+    }
+
+    .level-card {
+        padding: 25px;
+    }
+}

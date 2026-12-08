@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications | Abanoub Wagdy</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .publications-page {
+            max-width: 1150px;
+            margin: auto;
+            padding: 60px 24px;
+        }
+
+        .publications-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .publications-heading h1 {
+            color: #142b4a;
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .publications-heading p {
+            color: #666;
+            font-size: 17px;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .publication-section {
+            margin-bottom: 55px;
+        }
+
+        .publication-section h2 {
+            color: #142b4a;
+            font-size: 27px;
+            border-left: 5px solid #e99a35;
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+
+        .publication-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .publication-card {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .publication-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+        }
+
+        .publication-type {
+            display: inline-block;
+            color: #a96816;
+            background: #fff3df;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .publication-card h3 {
+            color: #142b4a;
+            font-size: 19px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .publication-card p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .publication-card a {
+            display: inline-block;
+            color: #c47b20;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        .publication-card a:hover {
+            text-decoration: underline;
+        }
+
+        .publication-year {
+            color: #c47b20;
+            font-weight: bold;
+        }
+
+        .publication-footer {
+            text-align: center;
+            padding: 35px 20px;
+            background: #142b4a;
+            color: white;
+            margin-top: 30px;
+        }
+
+        .publication-footer a {
+            color: #f2b45f;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .publications-page {
+                padding: 40px 16px;
+            }
+
+            .publications-heading h1 {
+                font-size: 32px;
+            }
+
+            .publication-section h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">Abanoub Wagdy's Zone</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About Me</a></li>
+                <li><a href="index.html#posts">My Posts</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="publications-page">
+
+        <section class="publications-heading">
+            <h1>Publications</h1>
+            <p>
+                A collection of academic research, literary translations,
+                cultural articles, and editorial contributions.
+            </p>
+        </section>
+
+        <!-- Literary Translations -->
+        <section class="publication-section">
+            <h2>Literary Translations</h2>
+
+            <div class="publication-grid">
+
+                <article class="publication-card">
+                    <span class="publication-type">Literary Translation</span>
+                    <h3>Ten Acrobats</h3>
+                    <p>Author: Yussef El Guindi</p>
+                    <p class="publication-year">2022</p>
+                    <p>Arabic translation.</p>
+                    <p>Anglo-Egyptian Bookshop.</p>
+                </article>
+
+                <article class="publication-card">
+                    <span class="publication-type">Literary Translation</span>
+                    <h3>Three Translations of Selected Plays by Yussef El Guindi</h3>
+                    <p class="publication-year">2026</p>
+                    <p>Introduction by Prof. Ahmed El-Shaimy.</p>
+                    <p>Anglo-Egyptian Bookshop.</p>
+                </article>
+
+                <article class="publication-card">
+                    <span class="publication-type">Literary Translation</span>
+                    <h3>The Cask of Amontillado and Other Stories</h3>
+                    <p>Author: Edgar Allan Poe</p>
+                    <p class="publication-year">2025</p>
+                    <p>Ebda‘ Kateb Publishing House.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Academic Publications -->
+        <section class="publication-section">
+            <h2>Academic Publications</h2>
+
+            <div class="publication-grid">
+
+                <article class="publication-card">
+                    <span class="publication-type">Peer-Reviewed Article</span>
+                    <h3>
+                        Forms of Intersectionality: Drama and Metadrama in
+                        Yussef El Guindi’s Jihad Jones and the Kalashnikov Babes
+                    </h3>
+                    <p class="publication-year">2022</p>
+                    <p>Journal of Faculty of Arts, Port Said University.</p>
+                    <p>Volume 21, pages 1–21.</p>
+                    <a href="https://doi.org/10.21608/jfpsu.2021.70399.1069"
+                       target="_blank" rel="noopener noreferrer">
+                        View Article / DOI →
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Cultural Articles -->
+        <section class="publication-section">
+            <h2>Cultural & Literary Articles</h2>
+
+            <div class="publication-grid">
+
+                <article class="publication-card">
+                    <span class="publication-type">Literary Article</span>
+                    <h3>The Faust Legend: The Ambition of a Renaissance Man</h3>
+                    <p>Beirut 2030.</p>
+                    <a href="https://beirut2030.me/?p=7898"
+                       target="_blank" rel="noopener noreferrer">
+                        Read Article →
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Introductory Contributions -->
+        <section class="publication-section">
+            <h2>Introductory Contributions</h2>
+
+            <div class="publication-grid">
+
+                <article class="publication-card">
+                    <span class="publication-type">Editorial Contribution</span>
+                    <h3>A Message from the Sea</h3>
+                    <p>Author: Charles Dickens</p>
+                    <p class="publication-year">2024</p>
+                    <p>Enjaz Publishing House.</p>
+                </article>
+
+                <article class="publication-card">
+                    <span class="publication-type">Editorial Contribution</span>
+                    <h3>The Well-Beloved (al-Manshouda)</h3>
+                    <p>Author: Thomas Hardy</p>
+                    <p class="publication-year">2026</p>
+                </article>
+
+                <article class="publication-card">
+                    <span class="publication-type">Editorial Contribution</span>
+                    <h3>The Merchant of Baghdad</h3>
+                    <p>Author: Kamel Kilani</p>
+                    <p class="publication-year">2026</p>
+                    <p>Ebda‘ Kateb Publishing House.</p>
+                </article>
+
+                <article class="publication-card">
+                    <span class="publication-type">Editorial Contribution</span>
+                    <h3>Pearl of the Morning</h3>
+                    <p>Author: Kamel Kilani</p>
+                    <p class="publication-year">2026</p>
+                    <p>Ebda‘ Kateb Publishing House.</p>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="publication-footer">
+        <p>© 2026 Abanoub Wagdy. All Rights Reserved.</p>
+        <p><a href="index.html">Back to Home</a></p>
+    </footer>
+
+</body>
+</html>
