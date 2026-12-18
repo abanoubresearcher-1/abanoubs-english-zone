@@ -369,6 +369,13 @@
         <p>Literature · Language · Translation · Ideas</p>
         <p><a href="https://instagram.com/AbanoubWagdy1" target="_blank" rel="noopener noreferrer">@AbanoubWagdy1</a></p>
     </footer>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/abanoubs-english-zone/service-worker.js")
+      .catch(error => console.error("Service Worker registration failed:", error));
+  });
+}
+</script>
 </body>
 </html>
