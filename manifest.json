@@ -1,14 +1,23 @@
+
 {
-  "background_color": "#d8d81b",
-  "description": "The academic, literary, and creative world of Abanoub Wagdy.",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "/abanoubs-english-zone/",
   "name": "Abanoub Wagdy's Zone",
-  "orientation": "any",
-  "scope": "//abanoubs-english-zone/",
   "short_name": "Abanoub's Zone",
-  "start_url": "//abanoubs-english-zone/",
-  "theme_color": "#c91919",
-  "id": "abanoub-wagdy-zone",
-  "lang": "en"
+  "description": "The academic, literary, and creative world of Abanoub Wagdy.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/abanoubs-english-zone/",
+  "scope": "/abanoubs-english-zone/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B3B2E",
+  "icons": [
+    {
+      "src": "/abanoubs-english-zone/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
