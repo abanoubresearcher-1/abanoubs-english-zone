@@ -1,200 +1,488 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Publications | Abanoub Wagdy's Zone</title>
-    <meta name="theme-color" content="#0B3B2E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الترجمة والأبحاث | Abanoub Wagdy's Zone</title>
+  <meta name="theme-color" content="#0B3B2E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B3B2E'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial, sans-serif' font-weight='800' font-size='28' fill='%23FFD92E'%3EAZ%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- OneSignal Web Push -->
-    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-    <script>
-      window.OneSignalDeferred = window.OneSignalDeferred || [];
-      OneSignalDeferred.push(async function (OneSignal) {
-        await OneSignal.init({
-          appId: "e949d14f-9b74-4a5f-ae41-9835ad222d76"
-        });
-        await OneSignal.Notifications.setDefaultUrl(
-          "https://abanoubresearcher-1.github.io/abanoubs-english-zone/"
-        );
-      });
-    </script>
-    </head>
+  <style>
+    :root {
+      --green-dark: #0B3B2E;
+      --green-mid: #145443;
+      --mint-soft: #DCE9E1;
+      --yellow: #FFD92E;
+      --blue: #8ED1FF;
+      --coral: #FF8A73;
+      --white: #FFFFFF;
+      --text-dark: #10241E;
+      --text-muted: #3F5750;
+      --bg-light: #F7FAF8;
+      --radius: 16px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, 1100px);
+      margin-inline: auto;
+    }
+
+    /* Navigation (identical to index.html) */
+    header {
+      background-color: var(--green-dark);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--yellow);
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--yellow);
+    }
+
+    /* Page Hero */
+    .page-hero {
+      background-color: var(--green-dark);
+      color: var(--white);
+      padding: 3.5rem 0 3rem;
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+
+    .page-hero p {
+      color: var(--mint-soft);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* Publications Sections */
+    main {
+      padding: 3.5rem 0 4rem;
+    }
+
+    .pub-section {
+      margin-bottom: 3.25rem;
+    }
+
+    .pub-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .pub-section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 1.25rem;
+      padding-right: 0.85rem;
+      border-right: 5px solid var(--yellow);
+    }
+
+    .pub-section.academic .pub-section-title {
+      border-right-color: var(--blue);
+    }
+
+    .pub-section.articles .pub-section-title {
+      border-right-color: var(--coral);
+    }
+
+    .pub-section.editorial .pub-section-title {
+      border-right-color: var(--green-mid);
+    }
+
+    .pub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* Keep English titles & bibliographic details strictly LTR */
+    .pub-card {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: 0 8px 24px rgba(11, 59, 46, 0.06);
+      border: 1px solid rgba(11, 59, 46, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .pub-type {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background-color: var(--mint-soft);
+      color: var(--green-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .pub-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1.4;
+      margin-bottom: 0.25rem;
+    }
+
+    .pub-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .pub-year {
+      font-weight: 700;
+      color: var(--green-mid);
+    }
+
+    .pub-link {
+      display: inline-block;
+      margin-top: 0.65rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .pub-link:hover {
+      color: var(--green-mid);
+    }
+
+    .back-wrap {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.7rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      background-color: var(--green-dark);
+      color: var(--white);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    /* Footer (identical to index.html) */
+    footer {
+      background-color: var(--green-dark);
+      color: var(--white);
+      padding: 2.5rem 0 2rem;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-link {
+      background-color: var(--green-mid);
+      color: var(--white);
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .social-link:hover {
+      background-color: var(--yellow);
+      color: var(--green-dark);
+    }
+
+    .copyright {
+      font-size: 0.9rem;
+      color: rgba(220, 233, 225, 0.78);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1.2rem;
+    }
+  </style>
+</head>
 <body>
 
-    <header>
-        <nav class="navbar">
-            <a href="index.html" class="brand-lockup" aria-label="Abanoub Wagdy's Zone">
-  <svg class="brand-mark" viewBox="0 0 614 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abanoub Wagdy's Zone">
-    <path fill="#FFD92E" fill-rule="evenodd" d="M0,340 143,0 227,0 370,340 286,340 261,282 108,282 84,340ZM134,222 236,222 185,100Z"/>
-    <path fill="#FFFFFF" d="M241,0 614,0 498,278 614,278 614,340 384,340 500,62 267,62Z"/>
-  </svg>
-  <span class="brand-name">Abanoub Wagdy's<strong>Zone</strong></span>
-</a>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#about">About Me</a></li>
-                <li><a href="index.html#posts">My Posts</a></li>
-                <li><a href="publications.html">Publications</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+  <!-- Unified Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">AZ</span>
+        <span>Abanoub Wagdy's Zone</span>
+      </a>
+      <nav aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="educational-posts.html">شروحات الريلز</a></li>
+          <li><a href="index.html#offer">المنتجات والكورسات</a></li>
+          <li><a href="publications.html" class="active">الترجمة والأبحاث</a></li>
+          <li><a href="index.html#contact">تواصل</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <main class="publications-page">
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>الترجمة والأبحاث والأعمال المنشورة</h1>
+      <p>مجموعة من الترجمات الأدبية، الأبحاث المحكّمة، المقالات الثقافية، والمساهمات التحريرية.</p>
+    </div>
+  </section>
 
-        <section class="publications-heading">
-            <h1>Publications</h1>
-            <p>
-                A collection of academic research, literary translations,
-                cultural articles, and editorial contributions.
-            </p>
-        </section>
+  <!-- Main Content -->
+  <main class="container">
 
-        <!-- Literary Translations -->
-        <section class="publication-section">
-            <h2>Literary Translations</h2>
+    <!-- Literary Translations -->
+    <section class="pub-section">
+      <h2 class="pub-section-title">الترجمات الأدبية</h2>
+      <div class="pub-grid">
 
-            <div class="publication-grid">
+        <article class="pub-card">
+          <span class="pub-type">Literary Translation</span>
+          <h3>Ten Acrobats</h3>
+          <p>Author: Yussef El Guindi</p>
+          <p class="pub-year">2022</p>
+          <p>Arabic translation.</p>
+          <p>Anglo-Egyptian Bookshop.</p>
+        </article>
 
-                <article class="publication-card">
-                    <span class="publication-type">Literary Translation</span>
-                    <h3>Ten Acrobats</h3>
-                    <p>Author: Yussef El Guindi</p>
-                    <p class="publication-year">2022</p>
-                    <p>Arabic translation.</p>
-                    <p>Anglo-Egyptian Bookshop.</p>
-                </article>
+        <article class="pub-card">
+          <span class="pub-type">Literary Translation</span>
+          <h3>Three Translations of Selected Plays by Yussef El Guindi</h3>
+          <p class="pub-year">2026</p>
+          <p>Introduction by Prof. Ahmed El-Shaimy.</p>
+          <p>Anglo-Egyptian Bookshop.</p>
+        </article>
 
-                <article class="publication-card">
-                    <span class="publication-type">Literary Translation</span>
-                    <h3>Three Translations of Selected Plays by Yussef El Guindi</h3>
-                    <p class="publication-year">2026</p>
-                    <p>Introduction by Prof. Ahmed El-Shaimy.</p>
-                    <p>Anglo-Egyptian Bookshop.</p>
-                </article>
+        <article class="pub-card">
+          <span class="pub-type">Literary Translation</span>
+          <h3>The Cask of Amontillado and Other Stories</h3>
+          <p>Author: Edgar Allan Poe</p>
+          <p class="pub-year">2025</p>
+          <p>Ebda‘ Kateb Publishing House.</p>
+        </article>
 
-                <article class="publication-card">
-                    <span class="publication-type">Literary Translation</span>
-                    <h3>The Cask of Amontillado and Other Stories</h3>
-                    <p>Author: Edgar Allan Poe</p>
-                    <p class="publication-year">2025</p>
-                    <p>Ebda‘ Kateb Publishing House.</p>
-                </article>
+      </div>
+    </section>
 
-            </div>
-        </section>
+    <!-- Academic Publications -->
+    <section class="pub-section academic">
+      <h2 class="pub-section-title">الأبحاث الأكاديمية المحكّمة</h2>
+      <div class="pub-grid">
 
-        <!-- Academic Publications -->
-        <section class="publication-section">
-            <h2>Academic Publications</h2>
+        <article class="pub-card">
+          <span class="pub-type">Peer-Reviewed Article</span>
+          <h3>Forms of Intersectionality: Drama and Metadrama in Yussef El Guindi’s Jihad Jones and the Kalashnikov Babes</h3>
+          <p class="pub-year">2022</p>
+          <p>Journal of Faculty of Arts, Port Said University.</p>
+          <p>Volume 21, pages 1–21.</p>
+          <a href="https://doi.org/10.21608/jfpsu.2021.70399.1069" target="_blank" rel="noopener noreferrer" class="pub-link">
+            View Article / DOI →
+          </a>
+        </article>
 
-            <div class="publication-grid">
+      </div>
+    </section>
 
-                <article class="publication-card">
-                    <span class="publication-type">Peer-Reviewed Article</span>
-                    <h3>
-                        Forms of Intersectionality: Drama and Metadrama in
-                        Yussef El Guindi’s Jihad Jones and the Kalashnikov Babes
-                    </h3>
-                    <p class="publication-year">2022</p>
-                    <p>Journal of Faculty of Arts, Port Said University.</p>
-                    <p>Volume 21, pages 1–21.</p>
-                    <a href="https://doi.org/10.21608/jfpsu.2021.70399.1069"
-                       target="_blank" rel="noopener noreferrer">
-                        View Article / DOI →
-                    </a>
-                </article>
+    <!-- Cultural & Literary Articles -->
+    <section class="pub-section articles">
+      <h2 class="pub-section-title">المقالات الثقافية والأدبية</h2>
+      <div class="pub-grid">
 
-            </div>
-        </section>
+        <article class="pub-card">
+          <span class="pub-type">Literary Article</span>
+          <h3>The Faust Legend: The Ambition of a Renaissance Man</h3>
+          <p>Beirut 2030.</p>
+          <a href="https://beirut2030.me/?p=7898" target="_blank" rel="noopener noreferrer" class="pub-link">
+            Read Article →
+          </a>
+        </article>
 
-        <!-- Cultural Articles -->
-        <section class="publication-section">
-            <h2>Cultural & Literary Articles</h2>
+      </div>
+    </section>
 
-            <div class="publication-grid">
+    <!-- Introductory Contributions -->
+    <section class="pub-section editorial">
+      <h2 class="pub-section-title">المقدمات والمساهمات التحريرية</h2>
+      <div class="pub-grid">
 
-                <article class="publication-card">
-                    <span class="publication-type">Literary Article</span>
-                    <h3>The Faust Legend: The Ambition of a Renaissance Man</h3>
-                    <p>Beirut 2030.</p>
-                    <a href="https://beirut2030.me/?p=7898"
-                       target="_blank" rel="noopener noreferrer">
-                        Read Article →
-                    </a>
-                </article>
+        <article class="pub-card">
+          <span class="pub-type">Editorial Contribution</span>
+          <h3>A Message from the Sea</h3>
+          <p>Author: Charles Dickens</p>
+          <p class="pub-year">2024</p>
+          <p>Enjaz Publishing House.</p>
+        </article>
 
-            </div>
-        </section>
+        <article class="pub-card">
+          <span class="pub-type">Editorial Contribution</span>
+          <h3>The Well-Beloved (al-Manshouda)</h3>
+          <p>Author: Thomas Hardy</p>
+          <p class="pub-year">2026</p>
+        </article>
 
-        <!-- Introductory Contributions -->
-        <section class="publication-section">
-            <h2>Introductory Contributions</h2>
+        <article class="pub-card">
+          <span class="pub-type">Editorial Contribution</span>
+          <h3>The Merchant of Baghdad</h3>
+          <p>Author: Kamel Kilani</p>
+          <p class="pub-year">2026</p>
+          <p>Ebda‘ Kateb Publishing House.</p>
+        </article>
 
-            <div class="publication-grid">
+        <article class="pub-card">
+          <span class="pub-type">Editorial Contribution</span>
+          <h3>Pearl of the Morning</h3>
+          <p>Author: Kamel Kilani</p>
+          <p class="pub-year">2026</p>
+          <p>Ebda‘ Kateb Publishing House.</p>
+        </article>
 
-                <article class="publication-card">
-                    <span class="publication-type">Editorial Contribution</span>
-                    <h3>A Message from the Sea</h3>
-                    <p>Author: Charles Dickens</p>
-                    <p class="publication-year">2024</p>
-                    <p>Enjaz Publishing House.</p>
-                </article>
+      </div>
+    </section>
 
-                <article class="publication-card">
-                    <span class="publication-type">Editorial Contribution</span>
-                    <h3>The Well-Beloved (al-Manshouda)</h3>
-                    <p>Author: Thomas Hardy</p>
-                    <p class="publication-year">2026</p>
-                </article>
+    <div class="back-wrap">
+      <a href="index.html" class="btn">← العودة إلى الرئيسية</a>
+    </div>
 
-                <article class="publication-card">
-                    <span class="publication-type">Editorial Contribution</span>
-                    <h3>The Merchant of Baghdad</h3>
-                    <p>Author: Kamel Kilani</p>
-                    <p class="publication-year">2026</p>
-                    <p>Ebda‘ Kateb Publishing House.</p>
-                </article>
+  </main>
 
-                <article class="publication-card">
-                    <span class="publication-type">Editorial Contribution</span>
-                    <h3>Pearl of the Morning</h3>
-                    <p>Author: Kamel Kilani</p>
-                    <p class="publication-year">2026</p>
-                    <p>Ebda‘ Kateb Publishing House.</p>
-                </article>
+  <!-- Unified Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html" class="social-link">الرئيسية</a>
+        <a href="educational-posts.html" class="social-link">شروحات الريلز</a>
+        <a href="index.html#contact" class="social-link">تواصل معنا</a>
+      </div>
+      <p class="copyright">© 2026 Abanoub Wagdy's Zone</p>
+    </div>
+  </footer>
 
-            </div>
-        </section>
+  <!-- OneSignal Web Push -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function (OneSignal) {
+      await OneSignal.init({
+        appId: "e949d14f-9b74-4a5f-ae41-9835ad222d76"
+      });
+      await OneSignal.Notifications.setDefaultUrl(
+        "https://abanoubresearcher-1.github.io/abanoubs-english-zone/"
+      );
+    });
+  </script>
 
-    </main>
+  <!-- Service Worker -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("/abanoubs-english-zone/service-worker.js", {
+            scope: "/abanoubs-english-zone/",
+            updateViaCache: "none"
+          })
+          .catch(error => console.error("Service Worker registration failed:", error));
+      });
+    }
+  </script>
 
-    <footer class="publication-footer footer">
-        <p>© 2026 Abanoub Wagdy. All Rights Reserved.</p>
-        <p><a href="index.html">Back to Home</a></p>
-      
-    </footer>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register("/abanoubs-english-zone/service-worker.js", {
-        scope: "/abanoubs-english-zone/",
-        updateViaCache: "none"
-      })
-      .catch(error => console.error("Service Worker registration failed:", error));
-  });
-}
-</script>
 </body>
 </html>
