@@ -1,398 +1,581 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abanoub Wagdy's Zone | Language, Translation & Literature</title>
-    <meta name="description" content="The academic, literary, and creative world of Abanoub Wagdy.">
-    <meta name="theme-color" content="#0B3B2E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abanoub Wagdy's Zone | إنجليزي زي ما بيتقال فعلًا</title>
+  <meta name="description" content="شروحات سريعة ومرتبة للتعبيرات اليومية، الأخطاء الشائعة، والترجمة الأدبية بالمصري وببساطة من أبانوب وجدي." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #0B3B2E;
+      --green-mid: #145443;
+      --mint-soft: #DCE9E1;
+      --yellow: #FFD92E;
+      --blue: #8ED1FF;
+      --coral: #FF8A73;
+      --white: #FFFFFF;
+      --text-dark: #10241E;
+      --text-muted: #3F5750;
+      --bg-light: #F7FAF8;
+      --radius: 16px;
+    }
 
-    <!-- OneSignal Web Push -->
-    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-    <script>
-      window.OneSignalDeferred = window.OneSignalDeferred || [];
-      OneSignalDeferred.push(async function (OneSignal) {
-        await OneSignal.init({
-          appId: "e949d14f-9b74-4a5f-ae41-9835ad222d76"
-        });
-        await OneSignal.Notifications.setDefaultUrl(
-          "https://abanoubresearcher-1.github.io/abanoubs-english-zone/"
-        );
-      });
-    </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, 1100px);
+      margin-inline: auto;
+    }
+
+    /* 1. Navigation */
+    header {
+      background-color: var(--green-dark);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--yellow);
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--yellow);
+    }
+
+    /* 2. Hero */
+    .hero {
+      background-color: var(--green-dark);
+      color: var(--white);
+      padding: 4.5rem 0 4rem;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: rgba(255, 217, 46, 0.16);
+      color: var(--yellow);
+      border: 1px solid rgba(255, 217, 46, 0.45);
+      border-radius: 999px;
+      padding: 0.3rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.3;
+      max-width: 780px;
+      margin: 0 auto 1rem;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--mint-soft);
+      max-width: 660px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.85rem 1.7rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background-color: var(--yellow);
+      color: var(--green-dark);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-dark {
+      background-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    /* 3. Trust Strip */
+    .trust-strip {
+      background-color: var(--mint-soft);
+      color: var(--green-dark);
+      padding: 1rem 0;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(11, 59, 46, 0.1);
+    }
+
+    .trust-strip a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      margin-right: 0.5rem;
+    }
+
+    /* Shared Section */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* 4. Categories Grid */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cat-card {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: 0 8px 24px rgba(11, 59, 46, 0.06);
+      border-top: 6px solid var(--yellow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .cat-card.mistakes {
+      border-top-color: var(--blue);
+    }
+
+    .cat-card.literature {
+      border-top-color: var(--coral);
+    }
+
+    .cat-pill {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+      color: var(--green-dark);
+      background-color: var(--yellow);
+    }
+
+    .cat-card.mistakes .cat-pill {
+      background-color: var(--blue);
+    }
+
+    .cat-card.literature .cat-pill {
+      background-color: var(--coral);
+    }
+
+    .cat-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .cat-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .cat-link {
+      font-weight: 800;
+      color: var(--green-dark);
+      font-size: 0.95rem;
+    }
+
+    .cat-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 5. Offer Section */
+    .offer-section {
+      background-color: var(--white);
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .offer-card {
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .offer-free {
+      background-color: var(--mint-soft);
+      color: var(--green-dark);
+    }
+
+    .offer-paid {
+      background-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    .offer-label {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      opacity: 0.9;
+    }
+
+    .offer-paid .offer-label {
+      color: var(--yellow);
+    }
+
+    .offer-card h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+
+    .offer-card p {
+      font-size: 1rem;
+      opacity: 0.92;
+    }
+
+    /* 6. Publications Card */
+    .pub-banner {
+      background-color: var(--white);
+      border: 2px solid var(--mint-soft);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pub-banner h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .pub-banner p {
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    /* 7. Footer & Contact */
+    footer {
+      background-color: var(--green-dark);
+      color: var(--white);
+      padding: 3rem 0 2rem;
+      text-align: center;
+    }
+
+    footer h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+
+    footer p {
+      color: var(--mint-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .social-link {
+      background-color: var(--green-mid);
+      color: var(--white);
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .social-link:hover {
+      background-color: var(--yellow);
+      color: var(--green-dark);
+    }
+
+    .copyright {
+      font-size: 0.9rem;
+      color: rgba(220, 233, 225, 0.78);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1.25rem;
+      margin-bottom: 0;
+    }
+  </style>
 </head>
-
 <body>
 
-    <!-- NAVIGATION -->
-    <header class="navbar">
-        <a href="index.html" class="brand-lockup" aria-label="Abanoub Wagdy's Zone">
-  <svg class="brand-mark" viewBox="0 0 614 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abanoub Wagdy's Zone">
-    <path fill="#FFD92E" fill-rule="evenodd" d="M0,340 143,0 227,0 370,340 286,340 261,282 108,282 84,340ZM134,222 236,222 185,100Z"/>
-    <path fill="#FFFFFF" d="M241,0 614,0 498,278 614,278 614,340 384,340 500,62 267,62Z"/>
-  </svg>
-  <span class="brand-name">Abanoub Wagdy's<strong>Zone</strong></span>
-</a>
+  <!-- 1. Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-badge">AZ</span>
+        <span>Abanoub Wagdy's Zone</span>
+      </a>
+      <nav aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="#top">الرئيسية</a></li>
+          <li><a href="educational-posts.html">شروحات الريلز</a></li>
+          <li><a href="#offer">المنتجات والكورسات</a></li>
+          <li><a href="publications.html">الترجمة والأبحاث</a></li>
+          <li><a href="#contact">تواصل</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-        <nav>
-            <a href="#about">About Me</a>
-            <a href="#posts">My Posts</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#publications">Publications</a>
-            <a href="#projects">Projects</a>
-        </nav>
-    </header>
+  <main id="top">
 
-    <main>
+    <!-- 2. Hero -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-tag">Abanoub Wagdy's Zone</span>
+        <h1>إنجليزي زي ما بيتقال فعلًا، مش زي ما اتحفظناه في المدرسة.</h1>
+        <p>شروحات سريعة ومرتبة للتعبيرات اليومية، الأخطاء الشائعة، والترجمة الأدبية—بالمصري وببساطة.</p>
+        <div class="hero-actions">
+          <a href="educational-posts.html" class="btn btn-primary">ابدأ من شروحات الريلز</a>
+          <a href="#offer" class="btn btn-outline">احصل على الدليل المجاني</a>
+        </div>
+      </div>
+    </section>
 
-        <!-- HERO -->
-        <section class="hero personal-hero">
+    <!-- 3. Trust Strip -->
+    <div class="trust-strip">
+      <div class="container">
+        أبانوب وجدي · ماجستير في الأدب الإنجليزي · مترجم أدبي وباحث ·
+        <a href="publications.html">تصفح الأعمال والأبحاث ←</a>
+      </div>
+    </div>
 
-            <div class="hero-content">
-                <p class="eyebrow">WELCOME TO MY WORLD</p>
+    <!-- 4. Categories (Matching Reel Color Codes) -->
+    <section id="categories">
+      <div class="container">
+        <div class="section-head">
+          <h2>اتعلم حسب اللي بتحتاجه</h2>
+          <p>نفس تقسيمة وألوان الريلز عشان توصل للشرح اللي بتدور عليه بسرعة.</p>
+        </div>
 
-                <h1>I'm <span>Abanoub Wagdy</span></h1>
-
-                <h2>Academic Researcher · Literary Translator · Writer</h2>
-
-                <p class="hero-description">
-                    Exploring literature, language, translation, and ideas.
-                    Sharing research, publications, experiences, and creative work.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#about" class="primary-button">Discover My Story</a>
-                    <a href="#publications" class="secondary-button">Explore My Work</a>
-                </div>
+        <div class="categories-grid">
+          <article class="cat-card expressions">
+            <div>
+              <span class="cat-pill">تعبيرات يومية</span>
+              <h3>جمل أهل اللغة</h3>
+              <p>تعبيرات بيستخدمها الإنجليز والأمريكان كل يوم وترجمتها الحقيقية بالمصري، بعيدًا عن الترجمة الحرفية.</p>
             </div>
+            <a href="educational-posts.html" class="cat-link">تصفح شروحات التعبيرات ←</a>
+          </article>
 
-            <div class="profile-image-container">
-                <img src="profile.jpg" alt="Abanoub Wagdy">
+          <article class="cat-card mistakes">
+            <div>
+              <span class="cat-pill">أخطاء وترجمة</span>
+              <h3>أشهر الغلطات وتصحيحها</h3>
+              <p>الأخطاء اللي بنقع فيها بسبب الترجمة المباشرة من العربي، والبديل الطبيعي الصحيح في ثواني.</p>
             </div>
+            <a href="educational-posts.html" class="cat-link">تصفح شروحات الأخطاء ←</a>
+          </article>
 
-        </section>
-
-
-        <!-- ABOUT ME -->
-        <section class="about-section" id="about">
-
-            <div class="about-container">
-
-                <div class="about-intro">
-                    <p class="eyebrow">THE PERSON BEHIND THE WORK</p>
-
-                    <h2>About Abanoub Wagdy</h2>
-
-                    <p>
-                        Abanoub Wagdy Azer is an Egyptian literary translator,
-                        academic researcher, writer, and academic consultant
-                        whose work explores the intersections of literature,
-                        language, translation, and cultural exchange.
-                    </p>
-
-                    <p>
-                        He holds an M.A. in English Literature from Port Said
-                        University, Egypt, completed in 2025 with Excellent
-                        with Honors. His academic interests include textual
-                        criticism, literary translation, Renaissance literature,
-                        and American theatre.
-                    </p>
-
-                    <p>
-                        His work brings together academic research,
-                        literary translation, conference participation,
-                        and cultural writing. Through these activities,
-                        he seeks to build connections between languages,
-                        cultures, and ideas.
-                    </p>
-                </div>
-
-                <div class="about-highlights">
-
-                    <article class="about-card">
-                        <div class="about-card-icon">01</div>
-                        <h3>Academic Background</h3>
-
-                        <p>
-                            M.A. in English Literature, Port Said University,
-                            2025, with Excellent with Honors.
-                        </p>
-
-                        <p>
-                            B.A. in English Language and Literature,
-                            Port Said University, 2018.
-                        </p>
-                    </article>
-
-                    <article class="about-card">
-                        <div class="about-card-icon">02</div>
-                        <h3>Literary Translation</h3>
-
-                        <p>
-                            Translations of selected plays by Yussef El Guindi,
-                            including Ten Acrobats in an Amazing Leap of Faith.
-                        </p>
-
-                        <p>
-                            Translation work also includes Edgar Allan Poe's
-                            The Cask of Amontillado and Other Stories.
-                        </p>
-                    </article>
-
-                    <article class="about-card">
-                        <div class="about-card-icon">03</div>
-                        <h3>Research & Recognition</h3>
-
-                        <p>
-                            Published research on intersectionality,
-                            drama, and metadrama in Yussef El Guindi's
-                            Jihad Jones and the Kalashnikov Babes.
-                        </p>
-
-                        <p>
-                            Conference presentations and an invited
-                            university talk on translation, technology,
-                            and communication.
-                        </p>
-                    </article>
-
-                </div>
+          <article class="cat-card literature">
+            <div>
+              <span class="cat-pill">أدب ومفردات عميقة</span>
+              <h3>فروق دلالية ونظرات أدبية</h3>
+              <p>كلمات قريبة من بعض في المعنى، فروق دقيقة بين الاستخدامات، وخلفيات ثقافية وأدبية ترفع مستواك.</p>
             </div>
-        </section>
+            <a href="educational-posts.html" class="cat-link">تصفح المنشورات الأدبية ←</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
+    <!-- 5. Conversion / Offer -->
+    <section id="offer" class="offer-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>كمّل رحلتك بعد الريل</h2>
+          <p>اختار الخطوة الجاية المناسبة ليك عشان تتعلم بشكل أعمق وأكثر ترتيبًا.</p>
+        </div>
 
-        <!-- MY POSTS -->
-        <section class="levels-section" id="posts">
-
-            <div class="section-heading">
-                <p class="eyebrow">THOUGHTS · IDEAS · REFLECTIONS</p>
-                <h2>My Posts & Articles</h2>
-
-                <p>
-                    A collection of articles, reflections,
-                    and educational posts on literature, language, and culture.
-                </p>
+        <div class="offer-grid">
+          <div class="offer-card offer-free">
+            <div>
+              <span class="offer-label">مجاني</span>
+              <h3>دليل أشهر 30 تعبير وغلطة</h3>
+              <p>ملف مرتب يجمع خلاصة أهم ريلز الصفحة في مكان واحد مع المعنى بالمصري وأمثلة سريعة للمراجعة في أي وقت.</p>
             </div>
+            <a href="#contact" class="btn btn-dark">اطلبه أو تابعنا ليصلك الجديد</a>
+          </div>
 
-            <div class="levels-container">
-
-                <!-- PUBLISHED ARTICLE -->
-                <article class="level-card">
-
-                    <p class="eyebrow">LITERARY CRITICISM</p>
-
-                    <h3>أسطورة فاوست: طموح إنسان عصر النهضة</h3>
-
-                    <p>
-                        مقال يتناول شخصية فاوست في مسرحية كريستوفر مارلو،
-                        ويستكشف العلاقة بين الطموح الإنساني والمعرفة
-                        والقوة والحدود الأخلاقية في عصر النهضة.
-                    </p>
-
-                    <p>
-                        <strong>Published:</strong> 17 November 2026
-                    </p>
-
-                    <p>
-                        <strong>Source:</strong> Beirut 2030
-                    </p>
-
-                    <a href="https://beirut2030.me/?p=7898"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Read Original Article →
-                    </a>
-
-                </article>
-
-
-                <!-- EDUCATIONAL POSTS SECTION -->
-                <article class="level-card">
-
-                    <p class="eyebrow">LANGUAGE · KNOWLEDGE · LEARNING</p>
-
-                    <h3>My Educational Posts</h3>
-
-                    <p>
-                        Explore educational posts, linguistic reflections,
-                        and insights into English language and usage.
-                    </p>
-
-                    <a href="educational-posts.html">
-                        Explore Educational Posts →
-                    </a>
-
-                </article>
-
+          <div class="offer-card offer-paid">
+            <div>
+              <span class="offer-label">الخطوة الجاية</span>
+              <h3>الورش والكورسات المصغّرة والتطبيق</h3>
+              <p>انضم لقائمة المهتمين عشان يوصلك أول إعلان عن الكتيّبات العملية، الدفعات الجديدة، والميزات القادمة في التطبيق.</p>
             </div>
-        </section>
+            <a href="mailto:YOUR_EMAIL@example.com?subject=Interested%20in%20Courses%20and%20App" class="btn btn-primary">سجّل اهتمامك الآن</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- 6. Translation & Academic Work -->
+    <section id="publications-preview">
+      <div class="container">
+        <div class="pub-banner">
+          <div>
+            <h2>عالم الترجمة والأعمال الأكاديمية</h2>
+            <p>لو بتدور على أعمالي في الترجمة الأدبية، الأبحاث المحكّمة، والمقالات النقدية أو مهتم بالتعاون المهني والترجمة، كل التفاصيل والروابط الموثّقة موجودة في صفحة واحدة.</p>
+          </div>
+          <a href="publications.html" class="btn btn-dark">تصفح الأعمال والأبحاث</a>
+        </div>
+      </div>
+    </section>
 
-        <!-- PHOTO GALLERY -->
-        <section class="about-section" id="gallery">
+  </main>
 
-            <div class="section-heading">
-                <p class="eyebrow">MOMENTS & MEMORIES</p>
-                <h2>Photo Gallery</h2>
+  <!-- 7. Footer & Contact -->
+  <footer id="contact">
+    <div class="container">
+      <h2>خليك قريب وتابع الريلز الجديدة</h2>
+      <p>ابعت سؤالك أو تعبير عايزني أشرحه، وتابع الصفحة والقناة لمتابعة كل فيديو جديد.</p>
 
-                <p>
-                    A visual collection of academic events,
-                    conferences, professional experiences,
-                    publications, and personal moments.
-                </p>
+      <!-- استبدل الروابط دي بروابط صفحتك وقناتك وإيميلك الحقيقي -->
+      <div class="social-links">
+        <a href="https://www.facebook.com/YOUR_FACEBOOK_PAGE" target="_blank" rel="noopener noreferrer" class="social-link">Facebook</a>
+        <a href="https://www.youtube.com/@YOUR_YOUTUBE_CHANNEL" target="_blank" rel="noopener noreferrer" class="social-link">YouTube</a>
+        <a href="mailto:YOUR_EMAIL@example.com" class="social-link">البريد الإلكتروني</a>
+      </div>
 
-                <a href="#" class="primary-button">Explore Gallery</a>
-            </div>
+      <p class="copyright">© 2026 Abanoub Wagdy's Zone</p>
+    </div>
+  </footer>
 
-        </section>
+  <!--
+    ملاحظة لـ OneSignal:
+    إذا أردت إبقاء إشعارات المتصفح، ضع كود OneSignal هنا مع تأخير ظهور الرسالة
+    (مثلًا بعد 20 ثانية أو بعد التمرير للأسفل) حتى لا تغطي القائمة العلوية عند فتح الموقع.
+  -->
 
-
-        <!-- PUBLICATIONS -->
-        <section class="levels-section" id="publications">
-
-            <div class="section-heading">
-                <p class="eyebrow">BOOKS · RESEARCH · TRANSLATION</p>
-                <h2>My Publications & Works</h2>
-
-                <p>
-                    Discover books, translations, academic research,
-                    and literary contributions.
-                </p>
-            </div>
-
-            <div class="levels-container">
-
-                <article class="level-card">
-                    <h3>Books</h3>
-                    <p>Explore published books and literary works.</p>
-                    <a href="#">Discover Books →</a>
-                </article>
-
-                <article class="level-card">
-                    <h3>Translations</h3>
-                    <p>Discover literary translations and translation projects.</p>
-                    <a href="#">Explore Translations →</a>
-                </article>
-
-                <article class="level-card">
-                    <h3>Research Papers</h3>
-                    <p>Explore academic research, articles, and conference papers.</p>
-                    <a href="#">Explore Research →</a>
-                </article>
-
-            </div>
-        </section>
-
-
-        <!-- PROJECTS -->
-        <section class="about-section" id="projects">
-
-            <div class="section-heading">
-                <p class="eyebrow">IDEAS INTO ACTION</p>
-                <h2>My Projects & Initiatives</h2>
-
-                <p>
-                    Discover projects and initiatives across literature,
-                    education, language, and international collaboration.
-                </p>
-            </div>
-
-            <div class="levels-container">
-
-                <article class="level-card">
-                    <h3>Abanoub Wagdy's Zone</h3>
-                    <p>A personal and collaborative space for ideas, people, and projects.</p>
-                    <a href="#">Discover More →</a>
-                </article>
-
-                <article class="level-card">
-                    <h3>Educational Projects</h3>
-                    <p>Initiatives focused on language, learning, and knowledge sharing.</p>
-                    <a href="#">Discover More →</a>
-                </article>
-
-                <article class="level-card">
-                    <h3>Literary Projects</h3>
-                    <p>Creative and academic projects related to literature and translation.</p>
-                    <a href="#">Discover More →</a>
-                </article>
-
-            </div>
-        </section>
-
-
-        <!-- COMMUNITY -->
-        <section class="levels-section" id="community">
-            <div class="section-heading">
-                <p class="eyebrow">PEOPLE & CONNECTIONS</p>
-                <h2>Community</h2>
-                <p>A space for people to connect, exchange ideas, and collaborate.</p>
-            </div>
-        </section>
-
-
-        <!-- RESOURCES -->
-        <section class="about-section" id="resources">
-            <div class="section-heading">
-                <p class="eyebrow">KNOWLEDGE & LEARNING</p>
-                <h2>Resources & Courses</h2>
-                <p>Educational materials, useful resources, and opportunities for learning.</p>
-            </div>
-        </section>
-
-
-        <!-- BOOKS -->
-        <section class="levels-section" id="books">
-            <div class="section-heading">
-                <p class="eyebrow">READ · DISCOVER · EXPLORE</p>
-                <h2>Books & Publications</h2>
-                <p>Explore books, literary translations, and publications available to readers.</p>
-                <a href="#publications" class="primary-button">Explore My Books</a>
-            </div>
-        </section>
-
-
-        <!-- CONTACT -->
-        <section class="about-section" id="contact">
-            <div class="section-heading">
-                <p class="eyebrow">LET'S CONNECT</p>
-                <h2>Get in Touch</h2>
-
-                <p>
-                    For academic discussions, literary projects,
-                    translation opportunities, and collaborations.
-                </p>
-
-                <a href="#" class="primary-button">Contact Me</a>
-            </div>
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <p>© 2026 Abanoub Wagdy. All rights reserved.</p>
-        <p>Literature · Language · Translation · Ideas</p>
-      
-    </footer>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register("/abanoubs-english-zone/service-worker.js", {
-        scope: "/abanoubs-english-zone/",
-        updateViaCache: "none"
-      })
-      .catch(error => console.error("Service Worker registration failed:", error));
-  });
-}
-</script>
 </body>
 </html>
