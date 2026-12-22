@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "abanoub-zone-v1";
+const CACHE_NAME = "abanoub-zone-v2";
 const BASE = "/abanoubs-english-zone/";
 
 const FILES_TO_CACHE = [
@@ -39,7 +39,12 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
 
-  if (request.method !== "GET" || url.origin !== self.location.origin) {
+  if (
+    request.method !== "GET" ||
+    url.origin !== self.location.origin ||
+    url.pathname.startsWith(BASE + "onesignal/") ||
+    url.pathname === BASE + "service-worker.js"
+  ) {
     return;
   }
 
