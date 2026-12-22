@@ -1,163 +1,486 @@
-
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Educational Posts | Abanoub Wagdy's Zone</title>
-    <meta name="theme-color" content="#0B3B2E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شروحات الريلز | Abanoub Wagdy's Zone</title>
+  <meta name="theme-color" content="#0B3B2E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B3B2E'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial, sans-serif' font-weight='800' font-size='28' fill='%23FFD92E'%3EAZ%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- OneSignal Web Push -->
-    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-    <script>
-      window.OneSignalDeferred = window.OneSignalDeferred || [];
-      OneSignalDeferred.push(async function (OneSignal) {
-        await OneSignal.init({
-          appId: "e949d14f-9b74-4a5f-ae41-9835ad222d76"
-        });
-        await OneSignal.Notifications.setDefaultUrl(
-          "https://abanoubresearcher-1.github.io/abanoubs-english-zone/"
-        );
-      });
-    </script>
-    </head>
+  <style>
+    :root {
+      --green-dark: #0B3B2E;
+      --green-mid: #145443;
+      --mint-soft: #DCE9E1;
+      --yellow: #FFD92E;
+      --blue: #8ED1FF;
+      --coral: #FF8A73;
+      --white: #FFFFFF;
+      --text-dark: #10241E;
+      --text-muted: #3F5750;
+      --bg-light: #F7FAF8;
+      --radius: 16px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.85;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, 960px);
+      margin-inline: auto;
+    }
+
+    .container-wide {
+      width: min(100% - 2rem, 1100px);
+      margin-inline: auto;
+    }
+
+    /* Unified Header (identical to index.html & publications.html) */
+    header {
+      background-color: var(--green-dark);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--yellow);
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--yellow);
+    }
+
+    /* Page Hero */
+    .page-hero {
+      background-color: var(--green-dark);
+      color: var(--white);
+      padding: 3.5rem 0 3rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--yellow);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 0.7rem;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+
+    .page-hero p {
+      color: var(--mint-soft);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* Main Content */
+    main {
+      padding: 3rem 0 4rem;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      border: 2px solid var(--mint-soft);
+      background-color: var(--white);
+      color: var(--green-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--green-dark);
+    }
+
+    .filter-btn.active {
+      background-color: var(--green-dark);
+      border-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    /* Post Cards */
+    .post-card {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 24px rgba(11, 59, 46, 0.06);
+      border-top: 6px solid var(--yellow);
+    }
+
+    .post-card[data-category="mistakes"] {
+      border-top-color: var(--blue);
+    }
+
+    .post-card[data-category="literature"] {
+      border-top-color: var(--coral);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .post-number {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+
+    .post-pill {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      color: var(--green-dark);
+      background-color: var(--yellow);
+    }
+
+    .post-card[data-category="mistakes"] .post-pill {
+      background-color: var(--blue);
+    }
+
+    .post-card[data-category="literature"] .post-pill {
+      background-color: var(--coral);
+    }
+
+    .post-intro {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      margin-bottom: 0.3rem;
+    }
+
+    .post-card h2 {
+      font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 1.25rem;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .post-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .expression {
+      display: inline-block;
+      background-color: var(--yellow);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 1.12rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 10px;
+      direction: ltr;
+      text-align: left;
+      margin: 0.35rem 0 1.1rem;
+    }
+
+    /* Post CTA Banner */
+    .cta-box {
+      background-color: var(--mint-soft);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
+    .cta-box h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-box p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background-color: var(--yellow);
+      color: var(--green-dark);
+    }
+
+    .btn-dark {
+      background-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    /* Unified Footer */
+    footer {
+      background-color: var(--green-dark);
+      color: var(--white);
+      padding: 2.5rem 0 2rem;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-link {
+      background-color: var(--green-mid);
+      color: var(--white);
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .social-link:hover {
+      background-color: var(--yellow);
+      color: var(--green-dark);
+    }
+
+    .copyright {
+      font-size: 0.9rem;
+      color: rgba(220, 233, 225, 0.78);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1.2rem;
+    }
+  </style>
+</head>
 <body>
 
-    <header class="navbar">
-        <a href="index.html" class="brand-lockup" aria-label="Abanoub Wagdy's Zone">
-  <svg class="brand-mark" viewBox="0 0 614 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abanoub Wagdy's Zone">
-    <path fill="#FFD92E" fill-rule="evenodd" d="M0,340 143,0 227,0 370,340 286,340 261,282 108,282 84,340ZM134,222 236,222 185,100Z"/>
-    <path fill="#FFFFFF" d="M241,0 614,0 498,278 614,278 614,340 384,340 500,62 267,62Z"/>
-  </svg>
-  <span class="brand-name">Abanoub Wagdy's<strong>Zone</strong></span>
-</a>
+  <!-- Unified Header -->
+  <header>
+    <div class="container-wide nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">AZ</span>
+        <span>Abanoub Wagdy's Zone</span>
+      </a>
+      <nav aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="educational-posts.html" class="active">شروحات الريلز</a></li>
+          <li><a href="index.html#offer">المنتجات والكورسات</a></li>
+          <li><a href="publications.html">الترجمة والأبحاث</a></li>
+          <li><a href="index.html#contact">تواصل</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="index.html#about">About Me</a>
-            <a href="educational-posts.html">Educational Posts</a>
-            <a href="publications.html">Publications</a>
-        </nav>
-    </header>
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">LANGUAGE · KNOWLEDGE · LEARNING</p>
+      <h1>شروحات الريلز والمنشورات التعليمية</h1>
+      <p>تعبيرات إنجليزية يومية، فروق دلالية، ونظرات لغوية وأدبية مشروحة ببساطة بالمصري.</p>
+    </div>
+  </section>
 
-    <main class="posts-page">
+  <!-- Main Content -->
+  <main class="container">
 
-        <section class="posts-header">
-            <p class="eyebrow">LANGUAGE · KNOWLEDGE · LEARNING</p>
-            <h1>My Educational Posts</h1>
-            <p>
-                Explore educational posts, linguistic reflections,
-                and insights into English language and usage.
-            </p>
-        </section>
+    <!-- Filter Buttons -->
+    <div class="filter-bar" role="group" aria-label="تصفية الشروحات">
+      <button class="filter-btn active" data-filter="all">الكل</button>
+      <button class="filter-btn" data-filter="expressions">تعبيرات يومية</button>
+      <button class="filter-btn" data-filter="mistakes">أخطاء وترجمة</button>
+      <button class="filter-btn" data-filter="literature">أدب ومفردات عميقة</button>
+    </div>
 
+    <!-- POST 01 -->
+    <article class="post-card" data-category="expressions">
+      <div class="post-meta">
+        <span class="post-pill">تعبيرات يومية</span>
+        <span class="post-number">POST 01</span>
+      </div>
 
-        <!-- POST 01 -->
-        <article class="educational-post">
+      <p class="post-intro">قريبًا من الموسوعة</p>
+      <h2>🐎 <span dir="ltr">A Horse of a Different Color!</span></h2>
 
-            <p class="post-number">POST 01</p>
+      <div class="post-content">
+        <p>هل تعرف أن الإنجليزية قد تصف اختلافًا كاملًا بعبارة "حصان بلون مختلف"؟</p>
+        <p class="expression">A Horse of a Different Color!</p>
+        <p>يُستخدم هذا التعبير الاصطلاحي في الإنجليزية للإشارة إلى مسألة مختلفة تمامًا، أو موقف جديد يغيّر طبيعة النقاش ويجعلنا أمام حكاية أخرى.</p>
+        <p>فحين تقول:</p>
+        <p class="expression">That's a horse of a different color!</p>
+        <p>فأنت تقصد: "دي حكاية تانية خالص!" أو "لأ، دي قصة تانية!"</p>
+      </div>
+    </article>
 
-            <p class="post-intro">قريبًا من الموسوعة</p>
+    <!-- POST 02 -->
+    <article class="post-card" data-category="literature">
+      <div class="post-meta">
+        <span class="post-pill">أدب ومفردات عميقة</span>
+        <span class="post-number">POST 02</span>
+      </div>
 
-            <h2>🐎 A Horse of a Different Color!</h2>
+      <h2>خواطر على كلمة <span dir="ltr">Riffraff</span> وما شابه</h2>
 
-            <div class="post-content">
+      <div class="post-content">
+        <p>فهي لا تعني مجرد جماعة من الناس، ولا حشدًا اجتمع على غير نظام؛ وإنما تُقال فيمن ينظر إليهم المتحدث نظرة احتقار وازدراء، فيسميهم الرعاع أو الأوباش أو حثالة الناس.</p>
+        <p>والفرق بعيد بين أن تقول عن جماعة إنها كثيرة، وأن تقول إنها غوغاء، وأن تصف أفرادها بأنهم حثالة. ففي الأولى إحصاء، وفي الثانية حكم على السلوك، وفي الثالثة حكم يتجاوز السلوك إلى قيمة الإنسان في عين المتكلم.</p>
+        <p>وللإنجليزية في هذا الباب ألفاظ تتشابه ولا تتطابق.</p>
+        <p>فكلمة <strong dir="ltr">Rabble</strong> تصف الحشد الذي يغلب عليه الصخب والاضطراب، وهي أقرب إلى معنى الغوغاء. أما <strong dir="ltr">Scum</strong> فهي من أقسى ألفاظ الاحتقار، وتُطلق على من يُنظر إليهم باعتبارهم أحطّ الناس منزلة، وهي أقرب إلى معنى الحثالة.</p>
+        <p>وأما <strong dir="ltr">Lowlifes</strong> فتُقال فيمن يُنظر إليهم باعتبارهم منحطين في أخلاقهم أو سلوكهم، في حين أن <strong dir="ltr">Thugs</strong> تصف أهل العنف والبلطجة، فلا يكون مدارها على المنزلة الاجتماعية بقدر ما يكون على الإجرام والاعتداء.</p>
+        <p>وهناك تعبير <strong dir="ltr">Hoi polloi</strong>، وهو تعبير يوناني الأصل، يراد به عامة الناس، وقد يستعمله بعض المتحدثين في مقام الاستعلاء عليهم، مع أنه لا يحمل بالضرورة معنى الرعاع أو الأوباش. وكذلك <strong dir="ltr">Vulgar crowd</strong>، أي الجمهور الذي يُنظر إليه باعتباره سوقيًا مبتذلًا.</p>
+        <p>وليس من الصواب أن نجعل هذه الألفاظ مترادفات لمجرد أنها تلتقي في معنى الانتقاص؛ فالتشابه في الغرض لا يقتضي التطابق في الدلالة. إنما لكل لفظ منها موضعه، ولكل موضع حكمه.</p>
+      </div>
+    </article>
 
-                <p>
-                    هل تعرف أن الإنجليزية قد تصف اختلافًا كاملًا بعبارة "حصان بلون مختلف"؟
-                </p>
+    <!-- Bottom CTA -->
+    <div class="cta-box">
+      <h3>عايز توصلك خلاصة الشروحات والريلز أول بأول؟</h3>
+      <p>احصل على الدليل المجاني أو سجّل اهتمامك بالورش والكورسات المصغّرة والتطبيق.</p>
+      <div class="cta-actions">
+        <a href="index.html#offer" class="btn btn-primary">شوف العروض والدليل المجاني</a>
+        <a href="index.html" class="btn btn-dark">← العودة إلى الرئيسية</a>
+      </div>
+    </div>
 
-                <p class="expression">
-                    A Horse of a Different Color!
-                </p>
+  </main>
 
-                <p>
-                    يُستخدم هذا التعبير الاصطلاحي في الإنجليزية للإشارة إلى مسألة مختلفة تمامًا، أو موقف جديد يغيّر طبيعة النقاش ويجعلنا أمام حكاية أخرى.
-                </p>
+  <!-- Unified Footer -->
+  <footer>
+    <div class="container-wide">
+      <div class="footer-links">
+        <a href="index.html" class="social-link">الرئيسية</a>
+        <a href="publications.html" class="social-link">الترجمة والأبحاث</a>
+        <a href="index.html#contact" class="social-link">تواصل معنا</a>
+      </div>
+      <p class="copyright">© 2026 Abanoub Wagdy's Zone</p>
+    </div>
+  </footer>
 
-                <p>فحين تقول:</p>
+  <!-- Filter Script -->
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".post-card");
 
-                <p class="expression">
-                    That's a horse of a different color!
-                </p>
-
-                <p>
-                    فأنت تقصد: "دي حكاية تانية خالص!" أو "لأ، دي قصة تانية!"
-                </p>
-
-            </div>
-        </article>
-
-
-        <!-- POST 02 -->
-        <article class="educational-post">
-
-            <p class="post-number">POST 02</p>
-
-            <h2>خواطر على كلمة Riffraff وما شابه</h2>
-
-            <div class="post-content">
-
-                <p>
-                    فهي لا تعني مجرد جماعة من الناس، ولا حشدًا اجتمع على غير نظام؛ وإنما تُقال فيمن ينظر إليهم المتحدث نظرة احتقار وازدراء، فيسميهم الرعاع أو الأوباش أو حثالة الناس.
-                </p>
-
-                <p>
-                    والفرق بعيد بين أن تقول عن جماعة إنها كثيرة، وأن تقول إنها غوغاء، وأن تصف أفرادها بأنهم حثالة. ففي الأولى إحصاء، وفي الثانية حكم على السلوك، وفي الثالثة حكم يتجاوز السلوك إلى قيمة الإنسان في عين المتكلم.
-                </p>
-
-                <p>
-                    وللإنجليزية في هذا الباب ألفاظ تتشابه ولا تتطابق.
-                </p>
-
-                <p>
-                    فكلمة Rabble تصف الحشد الذي يغلب عليه الصخب والاضطراب، وهي أقرب إلى معنى الغوغاء. أما Scum فهي من أقسى ألفاظ الاحتقار، وتُطلق على من يُنظر إليهم باعتبارهم أحطّ الناس منزلة، وهي أقرب إلى معنى الحثالة.
-                </p>
-
-                <p>
-                    وأما Lowlifes فتُقال فيمن يُنظر إليهم باعتبارهم منحطين في أخلاقهم أو سلوكهم، في حين أن Thugs تصف أهل العنف والبلطجة، فلا يكون مدارها على المنزلة الاجتماعية بقدر ما يكون على الإجرام والاعتداء.
-                </p>
-
-                <p>
-                    وهناك تعبير Hoi polloi، وهو تعبير يوناني الأصل، يراد به عامة الناس، وقد يستعمله بعض المتحدثين في مقام الاستعلاء عليهم، مع أنه لا يحمل بالضرورة معنى الرعاع أو الأوباش. وكذلك Vulgar crowd، أي الجمهور الذي يُنظر إليه باعتباره سوقيًا مبتذلًا.
-                </p>
-
-                <p>
-                    وليس من الصواب أن نجعل هذه الألفاظ مترادفات لمجرد أنها تلتقي في معنى الانتقاص؛ فالتشابه في الغرض لا يقتضي التطابق في الدلالة. إنما لكل لفظ منها موضعه، ولكل موضع حكمه.
-                </p>
-
-            </div>
-        </article>
-
-        <a href="index.html" class="back-home">← Back to Home</a>
-
-    </main>
-
-    <footer class="footer">
-        <p>© 2026 Abanoub Wagdy. All rights reserved.</p>
-        <p>Literature · Language · Translation · Ideas</p>
-     
-    </footer>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register("/abanoubs-english-zone/service-worker.js", {
-        scope: "/abanoubs-english-zone/",
-        updateViaCache: "none"
-      })
-      .catch(error => console.error("Service Worker registration failed:", error));
-  });
-}
-</script>
-</body>
-</html>
+    buttons.forEach((btn) => {
