@@ -1,28 +1,23 @@
-
 {
   "name": "Abanoub Wagdy's Zone",
-  "short_name": "Abanoub's Zone",
-  "description": "English expressions, translation and literature.",
-  "id": "/abanoubs-english-zone/",
+  "short_name": "AZ Zone",
   "start_url": "/abanoubs-english-zone/",
   "scope": "/abanoubs-english-zone/",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#FFFFFF",
+  "background_color": "#0B3B2E",
   "theme_color": "#0B3B2E",
-  "lang": "en",
-  "dir": "ltr",
   "icons": [
     {
-      "src": "launchericon-192x192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "launchericon-512x512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
-
