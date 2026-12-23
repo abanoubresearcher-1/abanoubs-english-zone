@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Abanoub Wagdy's Zone | إنجليزي زي ما بيتقال فعلًا</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B3B2E'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial, sans-serif' font-weight='800' font-size='28' fill='%23FFD92E'%3EAZ%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="شروحات سريعة ومرتبة للتعبيرات اليومية، الأخطاء الشائعة، والترجمة الأدبية بالمصري وببساطة من أبانوب وجدي." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B3B2E'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial, sans-serif' font-weight='800' font-size='28' fill='%23FFD92E'%3EAZ%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#0B3B2E" />
+  <meta name="theme-color" content="#0B3B2E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -427,6 +427,104 @@
       padding-top: 1.25rem;
       margin-bottom: 0;
     }
+
+    /* Chatbot Widget */
+    .az-chat-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 999;
+      background: var(--yellow);
+      color: var(--green-dark);
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(11, 59, 46, 0.25);
+    }
+
+    .az-chat-panel {
+      position: fixed;
+      bottom: 76px;
+      left: 20px;
+      width: min(360px, calc(100vw - 40px));
+      background: var(--white);
+      border: 2px solid var(--green-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 999;
+      display: none;
+      box-shadow: 0 16px 36px rgba(11, 59, 46, 0.22);
+    }
+
+    .az-chat-panel.open {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .az-chat-head {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 12px 14px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .az-chat-body {
+      padding: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-light);
+    }
+
+    .az-msg {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .az-msg.bot {
+      background: var(--mint-soft);
+      color: var(--green-dark);
+    }
+
+    .az-msg.user {
+      background: var(--green-dark);
+      color: var(--white);
+      align-self: flex-start;
+    }
+
+    .az-chat-form {
+      display: flex;
+      border-top: 1px solid var(--mint-soft);
+      background: var(--white);
+    }
+
+    .az-chat-form input {
+      flex: 1;
+      border: 0;
+      padding: 10px 12px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .az-chat-form button {
+      border: 0;
+      background: var(--green-dark);
+      color: var(--yellow);
+      font-family: inherit;
+      font-weight: 800;
+      padding: 0 14px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -573,6 +671,72 @@
       <p class="copyright">© 2026 Abanoub Wagdy's Zone</p>
     </div>
   </footer>
+
+  <!-- Chatbot Widget -->
+  <button type="button" class="az-chat-btn" id="azChatToggle">اسأل من المصادر</button>
+
+  <div class="az-chat-panel" id="azChatPanel" dir="rtl" aria-label="مساعد المصادر">
+    <div class="az-chat-head">
+      <span>مساعد Abanoub Wagdy's Zone</span>
+      <button type="button" id="azChatClose" style="background:none;border:0;color:#FFD92E;font-weight:800;cursor:pointer;">✕</button>
+    </div>
+    <div class="az-chat-body" id="azChatBody">
+      <div class="az-msg bot">اسألني عن تعبير، فرق دلالي، أو مرجع من المنشورات والأبحاث المتاحة.</div>
+    </div>
+    <form class="az-chat-form" id="azChatForm">
+      <input type="text" id="azChatInput" placeholder="اكتب سؤالك..." required />
+      <button type="submit">إرسال</button>
+    </form>
+  </div>
+
+  <script>
+    const AZ_CHAT_ENDPOINT = "YOUR_CHAT_ENDPOINT"; // ضع رابط الوسيط هنا
+    const toggleBtn = document.getElementById("azChatToggle");
+    const closeBtn = document.getElementById("azChatClose");
+    const panel = document.getElementById("azChatPanel");
+    const form = document.getElementById("azChatForm");
+    const input = document.getElementById("azChatInput");
+    const bodyEl = document.getElementById("azChatBody");
+
+    const addMsg = (text, who) => {
+      const div = document.createElement("div");
+      div.className = `az-msg ${who}`;
+      div.textContent = text;
+      bodyEl.appendChild(div);
+      bodyEl.scrollTop = bodyEl.scrollHeight;
+    };
+
+    toggleBtn.addEventListener("click", () => panel.classList.toggle("open"));
+    closeBtn.addEventListener("click", () => panel.classList.remove("open"));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      addMsg(q, "user");
+      input.value = "";
+
+      if (!AZ_CHAT_ENDPOINT || AZ_CHAT_ENDPOINT === "YOUR_CHAT_ENDPOINT") {
+        addMsg("الربط بالوسيط لم يُفعّل بعد؛ جرّب المصادر في NotebookLM حاليًا.", "bot");
+        return;
+      }
+
+      addMsg("جاري البحث في المصادر...", "bot");
+      const loadingEl = bodyEl.lastElementChild;
+
+      try {
+        const res = await fetch(AZ_CHAT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query: q })
+        });
+        const data = await res.json();
+        loadingEl.textContent = data.answer || "لم أجد إجابة واضحة في المصادر المتاحة.";
+      } catch {
+        loadingEl.textContent = "تعذر الاتصال بالخادم الآن.";
+      }
+    });
+  </script>
 
   <!--
     ملاحظة لـ OneSignal:
