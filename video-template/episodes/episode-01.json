@@ -1,0 +1,59 @@
+{
+  "title": "7 English Expressions You Should Know",
+  "brand": "Abanoub Wagdy's Zone",
+  "duration": 30.0,
+  "voice": "am_michael",
+  "speed": 0.94,
+  "background_music": true,
+  "expressions": [
+    {
+      "start": 0.0,
+      "end": 4.0,
+      "ar": "ده فاجأني ومكنتش متوقعه.",
+      "en": "THAT CAUGHT ME OFF GUARD.",
+      "spoken": "That caught me off guard."
+    },
+    {
+      "start": 4.0,
+      "end": 8.0,
+      "ar": "أنا أميل للاختيار ده.",
+      "en": "I'M LEANING TOWARDS THIS ONE.",
+      "spoken": "I'm leaning towards this one."
+    },
+    {
+      "start": 8.0,
+      "end": 12.0,
+      "ar": "خلينا نشوف الأمور هتمشي إزاي.",
+      "en": "LET'S PLAY IT BY EAR.",
+      "spoken": "Let's play it by ear."
+    },
+    {
+      "start": 12.0,
+      "end": 16.0,
+      "ar": "أنا مقدّر وجهة نظرك.",
+      "en": "I CAN SEE WHERE YOU'RE COMING FROM.",
+      "spoken": "I can see where you're coming from."
+    },
+    {
+      "start": 16.0,
+      "end": 20.0,
+      "ar": "الكلام ده مش منطقي.",
+      "en": "THAT DOESN'T ADD UP.",
+      "spoken": "That doesn't add up."
+    },
+    {
+      "start": 20.0,
+      "end": 24.0,
+      "ar": "أنا مدين لك بجميل.",
+      "en": "I OWE YOU ONE.",
+      "spoken": "I owe you one."
+    },
+    {
+      "start": 24.0,
+      "end": 30.0,
+      "ar": "هحط كلامك في الاعتبار.",
+      "en": "I'LL TAKE THAT INTO ACCOUNT.",
+      "spoken": "I'll take that into account."
+    }
+  ]
+}
